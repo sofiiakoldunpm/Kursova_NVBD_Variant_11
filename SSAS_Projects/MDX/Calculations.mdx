@@ -1,0 +1,68 @@
+﻿/* Сценарій обчислень куба Payroll_Cube */
+CALCULATE;
+
+/* 1. Бізнес-метрики */
+CREATE MEMBER CURRENTCUBE.[Measures].[До виплати] AS
+    [Measures].[Нараховано] - [Measures].[Утримано],
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Борг на кінець періоду] AS
+    SUM(NULL : [Дата].[Календар].CurrentMember, [Measures].[До виплати] - [Measures].[Виплачено]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Середня зарплата за місяць] AS
+    AVG(DESCENDANTS([Дата].[Календар].CurrentMember, [Дата].[Календар].[Місяць]),
+        IIF(ISEMPTY([Measures].[Нараховано]), NULL,
+            [Measures].[Нараховано] / ([Measures].[Кількість працівників], [Операція].[Група операцій].&[Нарахування]))),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Частка надурочних, %] AS
+    IIF([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години] = 0, NULL,
+        [Measures].[Надурочні години] / ([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години])),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Облік робочого часу';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Вартість години] AS
+    IIF([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години] = 0, NULL,
+        [Measures].[Нараховано] / ([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години])),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Облік робочого часу';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Частка у фонді, %] AS
+    IIF(([Measures].[Нараховано], ROOT([Підрозділ])) = 0, NULL,
+        [Measures].[Нараховано] / ([Measures].[Нараховано], ROOT([Підрозділ]))),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 2. Аналіз у часі: YTD, минулий рік, YoY, зміна до попереднього періоду */
+CREATE MEMBER CURRENTCUBE.[Measures].[Нараховано з початку року] AS
+    AGGREGATE(PERIODSTODATE([Дата].[Календар].[Рік], [Дата].[Календар].CurrentMember), [Measures].[Нараховано]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Нараховано минулого року] AS
+    (PARALLELPERIOD([Дата].[Календар].[Рік], 1, [Дата].[Календар].CurrentMember), [Measures].[Нараховано]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Зростання до минулого року, %] AS
+    IIF(ISEMPTY([Measures].[Нараховано минулого року]) OR ISEMPTY([Measures].[Нараховано]), NULL,
+        [Measures].[Нараховано] / [Measures].[Нараховано минулого року] - 1),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Зміна до попереднього періоду, %] AS
+    IIF(ISEMPTY(([Measures].[Нараховано], [Дата].[Календар].CurrentMember.PrevMember)) OR ISEMPTY([Measures].[Нараховано]), NULL,
+        [Measures].[Нараховано] / ([Measures].[Нараховано], [Дата].[Календар].CurrentMember.PrevMember) - 1),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 3. Ковзне середнє за три періоди */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ковзне середнє (3 періоди)] AS
+    IIF(ISEMPTY([Measures].[Нараховано]), NULL,
+        AVG(LASTPERIODS(3, [Дата].[Календар].CurrentMember), [Measures].[Нараховано])),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 4. Рейтинг підрозділів за фондом оплати */
+CREATE MEMBER CURRENTCUBE.[Measures].[Місце підрозділу] AS
+    IIF([Підрозділ].[Структура].CurrentMember.Level IS [Підрозділ].[Структура].[Підрозділ] AND NOT ISEMPTY([Measures].[Нараховано]),
+        RANK([Підрозділ].[Структура].CurrentMember,
+             ORDER([Підрозділ].[Структура].[Підрозділ].MEMBERS, [Measures].[Нараховано], BDESC)), NULL),
+    FORMAT_STRING = "0", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 5. Динамічний набір: десять працівників із найбільшими нарахуваннями */
+CREATE DYNAMIC SET CURRENTCUBE.[Топ-10 працівників] AS
+    TOPCOUNT([Працівник].[Працівник].[Працівник].MEMBERS, 10, [Measures].[Нараховано]);

@@ -1,0 +1,992 @@
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Payroll_Cube</ID>
+  <Name>Payroll_Cube</Name>
+  <Language>1058</Language>
+  <Collation>Ukrainian_CI_AS</Collation>
+  <Dimensions>
+    <Dimension>
+      <ID>Date</ID>
+      <Name>Дата</Name>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Date</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Month</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Quarter</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Year</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Week</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>DayOfWeek</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>DayType</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Calendar</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Employee</ID>
+      <Name>Працівник</Name>
+      <DimensionID>Employee</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Version</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Employee</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Generation</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Status</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>VersionStatus</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Staff</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Department</ID>
+      <Name>Підрозділ</Name>
+      <DimensionID>Department</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Department</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>DepartmentType</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Structure</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Position</ID>
+      <Name>Посада</Name>
+      <DimensionID>Position</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Position</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Category</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>SalaryBand</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Categories</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Operation</ID>
+      <Name>Операція</Name>
+      <DimensionID>Operation</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Kind</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Group</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Operations</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+  </Dimensions>
+  <Perspectives>
+    <Perspective>
+      <ID>Бухгалтерія</ID>
+      <Name>Бухгалтерія</Name>
+      <Dimensions>
+        <Dimension>
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Month</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Quarter</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Year</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Week</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DayOfWeek</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DayType</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Calendar</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Employee</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Version</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Employee</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Generation</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Status</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>VersionStatus</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Staff</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Department</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DepartmentType</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Structure</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Position</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Position</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Category</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>SalaryBand</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Categories</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Operation</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Kind</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Group</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Operations</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+      </Dimensions>
+      <MeasureGroups>
+        <MeasureGroup>
+          <MeasureGroupID>Payroll</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Accrued</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Deducted</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Paid</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Operations</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>MinAccrued</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>MaxAccrued</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+        <MeasureGroup>
+          <MeasureGroupID>UniqueEmployees</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Employees</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+      </MeasureGroups>
+      <Calculations>
+        <Calculation>
+          <Name>[Measures].[До виплати]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Борг на кінець періоду]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Середня зарплата за місяць]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Нараховано з початку року]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Нараховано минулого року]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Зростання до минулого року, %]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Частка у фонді, %]</Name>
+          <Type>Member</Type>
+        </Calculation>
+      </Calculations>
+      <Kpis>
+        <Kpi>
+          <KpiID>Рівень виплат</KpiID>
+        </Kpi>
+        <Kpi>
+          <KpiID>Зростання фонду оплати</KpiID>
+        </Kpi>
+      </Kpis>
+      <DefaultMeasure>[Measures].[Нараховано]</DefaultMeasure>
+    </Perspective>
+    <Perspective>
+      <ID>Відділ кадрів</ID>
+      <Name>Відділ кадрів</Name>
+      <Dimensions>
+        <Dimension>
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Month</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Quarter</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Year</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Week</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DayOfWeek</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DayType</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Calendar</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Employee</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Version</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Employee</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Generation</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Status</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>VersionStatus</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Staff</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Department</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>DepartmentType</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Structure</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Position</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Position</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Category</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>SalaryBand</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Categories</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+      </Dimensions>
+      <MeasureGroups>
+        <MeasureGroup>
+          <MeasureGroupID>WorkTime</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Hours</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Overtime</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>ManDays</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+        <MeasureGroup>
+          <MeasureGroupID>UniqueEmployees</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Employees</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+      </MeasureGroups>
+      <Calculations>
+        <Calculation>
+          <Name>[Measures].[Частка надурочних, %]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Середня зарплата за місяць]</Name>
+          <Type>Member</Type>
+        </Calculation>
+      </Calculations>
+      <Kpis>
+        <Kpi>
+          <KpiID>Частка надурочних</KpiID>
+        </Kpi>
+      </Kpis>
+      <DefaultMeasure>[Measures].[Відпрацьовано годин]</DefaultMeasure>
+    </Perspective>
+  </Perspectives>
+  <DefaultMeasure>[Measures].[Нараховано]</DefaultMeasure>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Payroll</ID>
+      <Name>Зарплатні операції</Name>
+      <Measures>
+        <Measure>
+          <ID>Accrued</ID>
+          <Name>Нараховано</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>AccruedAmount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>Deducted</ID>
+          <Name>Утримано</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>DeductedAmount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>Paid</ID>
+          <Name>Виплачено</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>PaidAmount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>Operations</ID>
+          <Name>Кількість операцій</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="RowBinding">
+              <TableID>dbo_FactPayroll</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>MinAccrued</ID>
+          <Name>Мінімальне нарахування</Name>
+          <AggregateFunction>Min</AggregateFunction>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>AccruedAmount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>MaxAccrued</ID>
+          <Name>Максимальне нарахування</Name>
+          <AggregateFunction>Max</AggregateFunction>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <NullProcessing>Preserve</NullProcessing>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>AccruedAmount</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <EstimatedRows>1441233</EstimatedRows>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Employee</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Version</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>EmployeeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Department</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>DepartmentKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Position</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Position</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>PositionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Operation</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Kind</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>EventTypeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>WorkTime</ID>
+      <Name>Облік робочого часу</Name>
+      <Measures>
+        <Measure>
+          <ID>Hours</ID>
+          <Name>Відпрацьовано годин</Name>
+          <DataType>Double</DataType>
+          <Source>
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactWorkTime</TableID>
+              <ColumnID>HoursWorked</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>Overtime</ID>
+          <Name>Надурочні години</Name>
+          <DataType>Double</DataType>
+          <Source>
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactWorkTime</TableID>
+              <ColumnID>HoursOvertime</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure>
+          <ID>ManDays</ID>
+          <Name>Людино-дні</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="RowBinding">
+              <TableID>dbo_FactWorkTime</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <EstimatedRows>4421261</EstimatedRows>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactWorkTime</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Employee</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Version</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactWorkTime</TableID>
+                    <ColumnID>EmployeeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Department</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactWorkTime</TableID>
+                    <ColumnID>DepartmentKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Position</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Position</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactWorkTime</TableID>
+                    <ColumnID>PositionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>UniqueEmployees</ID>
+      <Name>Унікальні працівники</Name>
+      <Measures>
+        <Measure>
+          <ID>Employees</ID>
+          <Name>Кількість працівників</Name>
+          <AggregateFunction>DistinctCount</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>EmployeeID</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <EstimatedRows>1441233</EstimatedRows>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Employee</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Version</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>EmployeeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Department</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Department</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>DepartmentKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Position</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Position</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>PositionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Operation</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Kind</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactPayroll</TableID>
+                    <ColumnID>EventTypeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source>
+    <DataSourceViewID>DW</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript>
+      <ID>Calculations</ID>
+      <Name>Calculations</Name>
+      <Commands>
+        <Command>
+          <Text>/* Сценарій обчислень куба Payroll_Cube */
+CALCULATE;
+
+/* 1. Бізнес-метрики */
+CREATE MEMBER CURRENTCUBE.[Measures].[До виплати] AS
+    [Measures].[Нараховано] - [Measures].[Утримано],
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Борг на кінець періоду] AS
+    SUM(NULL : [Дата].[Календар].CurrentMember, [Measures].[До виплати] - [Measures].[Виплачено]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Середня зарплата за місяць] AS
+    AVG(DESCENDANTS([Дата].[Календар].CurrentMember, [Дата].[Календар].[Місяць]),
+        IIF(ISEMPTY([Measures].[Нараховано]), NULL,
+            [Measures].[Нараховано] / ([Measures].[Кількість працівників], [Операція].[Група операцій].&amp;[Нарахування]))),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Частка надурочних, %] AS
+    IIF([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години] = 0, NULL,
+        [Measures].[Надурочні години] / ([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години])),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Облік робочого часу';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Вартість години] AS
+    IIF([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години] = 0, NULL,
+        [Measures].[Нараховано] / ([Measures].[Відпрацьовано годин] + [Measures].[Надурочні години])),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Облік робочого часу';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Частка у фонді, %] AS
+    IIF(([Measures].[Нараховано], ROOT([Підрозділ])) = 0, NULL,
+        [Measures].[Нараховано] / ([Measures].[Нараховано], ROOT([Підрозділ]))),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 2. Аналіз у часі: YTD, минулий рік, YoY, зміна до попереднього періоду */
+CREATE MEMBER CURRENTCUBE.[Measures].[Нараховано з початку року] AS
+    AGGREGATE(PERIODSTODATE([Дата].[Календар].[Рік], [Дата].[Календар].CurrentMember), [Measures].[Нараховано]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Нараховано минулого року] AS
+    (PARALLELPERIOD([Дата].[Календар].[Рік], 1, [Дата].[Календар].CurrentMember), [Measures].[Нараховано]),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Зростання до минулого року, %] AS
+    IIF(ISEMPTY([Measures].[Нараховано минулого року]) OR ISEMPTY([Measures].[Нараховано]), NULL,
+        [Measures].[Нараховано] / [Measures].[Нараховано минулого року] - 1),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Зміна до попереднього періоду, %] AS
+    IIF(ISEMPTY(([Measures].[Нараховано], [Дата].[Календар].CurrentMember.PrevMember)) OR ISEMPTY([Measures].[Нараховано]), NULL,
+        [Measures].[Нараховано] / ([Measures].[Нараховано], [Дата].[Календар].CurrentMember.PrevMember) - 1),
+    FORMAT_STRING = "0.00%", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 3. Ковзне середнє за три періоди */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ковзне середнє (3 періоди)] AS
+    IIF(ISEMPTY([Measures].[Нараховано]), NULL,
+        AVG(LASTPERIODS(3, [Дата].[Календар].CurrentMember), [Measures].[Нараховано])),
+    FORMAT_STRING = "#,##0.00", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 4. Рейтинг підрозділів за фондом оплати */
+CREATE MEMBER CURRENTCUBE.[Measures].[Місце підрозділу] AS
+    IIF([Підрозділ].[Структура].CurrentMember.Level IS [Підрозділ].[Структура].[Підрозділ] AND NOT ISEMPTY([Measures].[Нараховано]),
+        RANK([Підрозділ].[Структура].CurrentMember,
+             ORDER([Підрозділ].[Структура].[Підрозділ].MEMBERS, [Measures].[Нараховано], BDESC)), NULL),
+    FORMAT_STRING = "0", VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Зарплатні операції';
+
+/* 5. Динамічний набір: десять працівників із найбільшими нарахуваннями */
+CREATE DYNAMIC SET CURRENTCUBE.[Топ-10 працівників] AS
+    TOPCOUNT([Працівник].[Працівник].[Працівник].MEMBERS, 10, [Measures].[Нараховано]);
+</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+  <Kpis>
+    <Kpi>
+      <ID>Рівень виплат</ID>
+      <Name>Рівень виплат</Name>
+      <Description>Частка чистої зарплати, виплаченої працівникам</Description>
+      <Value>IIF([Measures].[До виплати] = 0, NULL, [Measures].[Виплачено] / [Measures].[До виплати])</Value>
+      <Goal>0.95</Goal>
+      <Status>CASE WHEN ISEMPTY(KPIVALUE("Рівень виплат")) THEN NULL WHEN KPIVALUE("Рівень виплат") &gt;= KPIGOAL("Рівень виплат") THEN 1 WHEN KPIVALUE("Рівень виплат") &gt;= 0.85 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY((KPIVALUE("Рівень виплат"), [Дата].[Календар].CurrentMember.PrevMember)) THEN NULL WHEN KPIVALUE("Рівень виплат") &gt; (KPIVALUE("Рівень виплат"), [Дата].[Календар].CurrentMember.PrevMember) THEN 1 WHEN KPIVALUE("Рівень виплат") &lt; (KPIVALUE("Рівень виплат"), [Дата].[Календар].CurrentMember.PrevMember) THEN -1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>Частка надурочних</ID>
+      <Name>Частка надурочних</Name>
+      <Description>Надурочні години у загальному робочому часі</Description>
+      <Value>[Measures].[Частка надурочних, %]</Value>
+      <Goal>0.03</Goal>
+      <Status>CASE WHEN ISEMPTY(KPIVALUE("Частка надурочних")) THEN NULL WHEN KPIVALUE("Частка надурочних") &lt;= KPIGOAL("Частка надурочних") THEN 1 WHEN KPIVALUE("Частка надурочних") &lt;= 0.05 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY((KPIVALUE("Частка надурочних"), [Дата].[Календар].CurrentMember.PrevMember)) THEN NULL WHEN KPIVALUE("Частка надурочних") &gt; (KPIVALUE("Частка надурочних"), [Дата].[Календар].CurrentMember.PrevMember) THEN -1 WHEN KPIVALUE("Частка надурочних") &lt; (KPIVALUE("Частка надурочних"), [Дата].[Календар].CurrentMember.PrevMember) THEN 1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>Зростання фонду оплати</ID>
+      <Name>Зростання фонду оплати</Name>
+      <Description>Приріст нарахувань до аналогічного періоду минулого року</Description>
+      <Value>[Measures].[Зростання до минулого року, %]</Value>
+      <Goal>0.10</Goal>
+      <Status>CASE WHEN ISEMPTY(KPIVALUE("Зростання фонду оплати")) THEN NULL WHEN KPIVALUE("Зростання фонду оплати") &lt;= KPIGOAL("Зростання фонду оплати") THEN 1 WHEN KPIVALUE("Зростання фонду оплати") &lt;= 0.15 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY((KPIVALUE("Зростання фонду оплати"), [Дата].[Календар].CurrentMember.PrevMember)) THEN NULL WHEN KPIVALUE("Зростання фонду оплати") &gt; (KPIVALUE("Зростання фонду оплати"), [Дата].[Календар].CurrentMember.PrevMember) THEN -1 WHEN KPIVALUE("Зростання фонду оплати") &lt; (KPIVALUE("Зростання фонду оплати"), [Дата].[Календар].CurrentMember.PrevMember) THEN 1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+  </Kpis>
+</Cube>

@@ -1,0 +1,2034 @@
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Payroll_Cube</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Payroll</ID>
+      <Partitions>
+        <Partition>
+          <ID>Payroll_2016</ID>
+          <Name>Зарплатні операції 2016</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20160101 AND DateKey &lt; 20170101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2016]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2017</ID>
+          <Name>Зарплатні операції 2017</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20170101 AND DateKey &lt; 20180101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2017]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2018</ID>
+          <Name>Зарплатні операції 2018</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20180101 AND DateKey &lt; 20190101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2018]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2019</ID>
+          <Name>Зарплатні операції 2019</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20190101 AND DateKey &lt; 20200101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2019]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2020</ID>
+          <Name>Зарплатні операції 2020</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20200101 AND DateKey &lt; 20210101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2020]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2021</ID>
+          <Name>Зарплатні операції 2021</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20210101 AND DateKey &lt; 20220101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2021]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2022</ID>
+          <Name>Зарплатні операції 2022</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20220101 AND DateKey &lt; 20230101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2022]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2023</ID>
+          <Name>Зарплатні операції 2023</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20230101 AND DateKey &lt; 20240101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2023]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2024</ID>
+          <Name>Зарплатні операції 2024</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20240101 AND DateKey &lt; 20250101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2024]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2025</ID>
+          <Name>Зарплатні операції 2025</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20250101 AND DateKey &lt; 20260101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2025]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2026</ID>
+          <Name>Зарплатні операції 2026</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20260101 AND DateKey &lt; 20270101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2026]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2027</ID>
+          <Name>Зарплатні операції 2027</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey, Amount FROM dbo.FactPayroll WHERE DateKey &gt;= 20270101 AND DateKey &lt; 20280101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2027]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_Payroll</AggregationDesignID>
+        </Partition>
+      </Partitions>
+      <AggregationDesigns>
+        <AggregationDesign>
+          <ID>Agg_Payroll</ID>
+          <Name>Агрегації Зарплатні операції</Name>
+          <EstimatedRows>1441233</EstimatedRows>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>Date</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                  <EstimatedCount>4383</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                  <EstimatedCount>144</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                  <EstimatedCount>48</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                  <EstimatedCount>12</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Week</AttributeID>
+                  <EstimatedCount>53</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayOfWeek</AttributeID>
+                  <EstimatedCount>7</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Employee</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                  <EstimatedCount>29529</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Employee</AttributeID>
+                  <EstimatedCount>10500</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Generation</AttributeID>
+                  <EstimatedCount>8</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Status</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>VersionStatus</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Department</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Department</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DepartmentType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Position</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Position</AttributeID>
+                  <EstimatedCount>22</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Category</AttributeID>
+                  <EstimatedCount>4</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>SalaryBand</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Operation</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Kind</AttributeID>
+                  <EstimatedCount>9</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Group</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Aggregation 0</ID>
+              <Name>Aggregation 0</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 1</ID>
+              <Name>Aggregation 1</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 2</ID>
+              <Name>Aggregation 2</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 3</ID>
+              <Name>Aggregation 3</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 4</ID>
+              <Name>Aggregation 4</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 5</ID>
+              <Name>Aggregation 5</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 6</ID>
+              <Name>Aggregation 6</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 7</ID>
+              <Name>Aggregation 7</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 8</ID>
+              <Name>Aggregation 8</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 9</ID>
+              <Name>Aggregation 9</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation a</ID>
+              <Name>Aggregation a</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation b</ID>
+              <Name>Aggregation b</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation c</ID>
+              <Name>Aggregation c</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation d</ID>
+              <Name>Aggregation d</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Month</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation e</ID>
+              <Name>Aggregation e</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation f</ID>
+              <Name>Aggregation f</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
+      </AggregationDesigns>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>WorkTime</ID>
+      <Partitions>
+        <Partition>
+          <ID>WorkTime_2016</ID>
+          <Name>Облік робочого часу 2016</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20160101 AND DateKey &lt; 20170101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2016]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2017</ID>
+          <Name>Облік робочого часу 2017</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20170101 AND DateKey &lt; 20180101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2017]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2018</ID>
+          <Name>Облік робочого часу 2018</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20180101 AND DateKey &lt; 20190101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2018]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2019</ID>
+          <Name>Облік робочого часу 2019</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20190101 AND DateKey &lt; 20200101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2019]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2020</ID>
+          <Name>Облік робочого часу 2020</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20200101 AND DateKey &lt; 20210101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2020]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2021</ID>
+          <Name>Облік робочого часу 2021</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20210101 AND DateKey &lt; 20220101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2021]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2022</ID>
+          <Name>Облік робочого часу 2022</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20220101 AND DateKey &lt; 20230101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2022]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2023</ID>
+          <Name>Облік робочого часу 2023</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20230101 AND DateKey &lt; 20240101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2023]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2024</ID>
+          <Name>Облік робочого часу 2024</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20240101 AND DateKey &lt; 20250101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2024]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2025</ID>
+          <Name>Облік робочого часу 2025</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20250101 AND DateKey &lt; 20260101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2025]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2026</ID>
+          <Name>Облік робочого часу 2026</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20260101 AND DateKey &lt; 20270101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2026]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>WorkTime_2027</ID>
+          <Name>Облік робочого часу 2027</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, HoursWorked, HoursOvertime FROM dbo.FactWorkTime WHERE DateKey &gt;= 20270101 AND DateKey &lt; 20280101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2027]</Slice>
+          <EstimatedRows>401932</EstimatedRows>
+          <AggregationDesignID>Agg_WorkTime</AggregationDesignID>
+        </Partition>
+      </Partitions>
+      <AggregationDesigns>
+        <AggregationDesign>
+          <ID>Agg_WorkTime</ID>
+          <Name>Агрегації Облік робочого часу</Name>
+          <EstimatedRows>4421261</EstimatedRows>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>Date</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                  <EstimatedCount>4383</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                  <EstimatedCount>144</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                  <EstimatedCount>48</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                  <EstimatedCount>12</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Week</AttributeID>
+                  <EstimatedCount>53</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayOfWeek</AttributeID>
+                  <EstimatedCount>7</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Employee</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                  <EstimatedCount>29529</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Employee</AttributeID>
+                  <EstimatedCount>10500</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Generation</AttributeID>
+                  <EstimatedCount>8</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Status</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>VersionStatus</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Department</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Department</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DepartmentType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Position</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Position</AttributeID>
+                  <EstimatedCount>22</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Category</AttributeID>
+                  <EstimatedCount>4</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>SalaryBand</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Aggregation 0</ID>
+              <Name>Aggregation 0</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 1</ID>
+              <Name>Aggregation 1</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 2</ID>
+              <Name>Aggregation 2</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 3</ID>
+              <Name>Aggregation 3</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 4</ID>
+              <Name>Aggregation 4</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 5</ID>
+              <Name>Aggregation 5</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 6</ID>
+              <Name>Aggregation 6</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
+      </AggregationDesigns>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>UniqueEmployees</ID>
+      <Partitions>
+        <Partition>
+          <ID>UniqueEmployees_2016</ID>
+          <Name>Унікальні працівники 2016</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20160101 AND DateKey &lt; 20170101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2016]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2017</ID>
+          <Name>Унікальні працівники 2017</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20170101 AND DateKey &lt; 20180101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2017]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2018</ID>
+          <Name>Унікальні працівники 2018</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20180101 AND DateKey &lt; 20190101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2018]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2019</ID>
+          <Name>Унікальні працівники 2019</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20190101 AND DateKey &lt; 20200101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2019]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2020</ID>
+          <Name>Унікальні працівники 2020</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20200101 AND DateKey &lt; 20210101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2020]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2021</ID>
+          <Name>Унікальні працівники 2021</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20210101 AND DateKey &lt; 20220101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2021]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2022</ID>
+          <Name>Унікальні працівники 2022</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20220101 AND DateKey &lt; 20230101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2022]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2023</ID>
+          <Name>Унікальні працівники 2023</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20230101 AND DateKey &lt; 20240101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2023]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2024</ID>
+          <Name>Унікальні працівники 2024</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20240101 AND DateKey &lt; 20250101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2024]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2025</ID>
+          <Name>Унікальні працівники 2025</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20250101 AND DateKey &lt; 20260101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2025]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2026</ID>
+          <Name>Унікальні працівники 2026</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20260101 AND DateKey &lt; 20270101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2026]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>UniqueEmployees_2027</ID>
+          <Name>Унікальні працівники 2027</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>Kursova Payroll DW</DataSourceID>
+            <QueryDefinition>SELECT DateKey, EmployeeKey, EmployeeID, DepartmentKey, PositionKey, EventTypeKey FROM dbo.FactPayroll WHERE DateKey &gt;= 20270101 AND DateKey &lt; 20280101</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <Slice>[Дата].[Рік].&amp;[2027]</Slice>
+          <EstimatedRows>131021</EstimatedRows>
+          <AggregationDesignID>Agg_UniqueEmployees</AggregationDesignID>
+        </Partition>
+      </Partitions>
+      <AggregationDesigns>
+        <AggregationDesign>
+          <ID>Agg_UniqueEmployees</ID>
+          <Name>Агрегації Унікальні працівники</Name>
+          <EstimatedRows>1441233</EstimatedRows>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>Date</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                  <EstimatedCount>4383</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                  <EstimatedCount>144</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                  <EstimatedCount>48</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                  <EstimatedCount>12</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Week</AttributeID>
+                  <EstimatedCount>53</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayOfWeek</AttributeID>
+                  <EstimatedCount>7</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Employee</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                  <EstimatedCount>29529</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Employee</AttributeID>
+                  <EstimatedCount>10500</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Generation</AttributeID>
+                  <EstimatedCount>8</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Status</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>VersionStatus</AttributeID>
+                  <EstimatedCount>2</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Department</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Department</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DepartmentType</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Position</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Position</AttributeID>
+                  <EstimatedCount>22</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Category</AttributeID>
+                  <EstimatedCount>4</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>SalaryBand</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>Operation</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Kind</AttributeID>
+                  <EstimatedCount>9</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Group</AttributeID>
+                  <EstimatedCount>3</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Aggregation 0</ID>
+              <Name>Aggregation 0</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 1</ID>
+              <Name>Aggregation 1</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 2</ID>
+              <Name>Aggregation 2</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 3</ID>
+              <Name>Aggregation 3</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 4</ID>
+              <Name>Aggregation 4</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 5</ID>
+              <Name>Aggregation 5</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 6</ID>
+              <Name>Aggregation 6</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 7</ID>
+              <Name>Aggregation 7</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 8</ID>
+              <Name>Aggregation 8</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 9</ID>
+              <Name>Aggregation 9</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation a</ID>
+              <Name>Aggregation a</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Generation</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation b</ID>
+              <Name>Aggregation b</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation c</ID>
+              <Name>Aggregation c</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Kind</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation d</ID>
+              <Name>Aggregation d</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Month</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation e</ID>
+              <Name>Aggregation e</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Group</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation f</ID>
+              <Name>Aggregation f</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Employee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Department</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>DepartmentType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Position</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>Operation</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
+      </AggregationDesigns>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

@@ -1,0 +1,39 @@
+﻿/* Демонстраційні запити. У SSMS виділіть один запит і натисніть F5. */
+
+-- 1. Фонд оплати за роками: YTD, минулий рік, YoY
+SELECT {[Measures].[Нараховано], [Measures].[Нараховано минулого року], [Measures].[Зростання до минулого року, %],
+        [Measures].[Кількість працівників], [Measures].[Середня зарплата за місяць]} ON COLUMNS,
+       NON EMPTY [Дата].[Календар].[Рік].MEMBERS ON ROWS
+FROM [Payroll_Cube];
+
+-- 2. Рейтинг підрозділів за 2025 рік
+SELECT {[Measures].[Місце підрозділу], [Measures].[Нараховано], [Measures].[Частка у фонді, %]} ON COLUMNS,
+       ORDER([Підрозділ].[Структура].[Підрозділ].MEMBERS, [Measures].[Нараховано], BDESC) ON ROWS
+FROM [Payroll_Cube] WHERE ([Дата].[Календар].[Рік].&[2025]);
+
+-- 3. Десять працівників із найбільшими нарахуваннями за 2026 рік
+SELECT {[Measures].[Нараховано], [Measures].[Відпрацьовано годин]} ON COLUMNS, [Топ-10 працівників] ON ROWS
+FROM [Payroll_Cube] WHERE ([Дата].[Календар].[Рік].&[2026]);
+
+-- 4. Ковзне середнє та накопичення з початку року по місяцях 2026 року
+SELECT {[Measures].[Нараховано], [Measures].[Ковзне середнє (3 періоди)], [Measures].[Нараховано з початку року],
+        [Measures].[Зміна до попереднього періоду, %]} ON COLUMNS,
+       NON EMPTY DESCENDANTS([Дата].[Календар].[Рік].&[2026], [Дата].[Календар].[Місяць]) ON ROWS
+FROM [Payroll_Cube];
+
+-- 5. KPI за роками
+SELECT {KPIVALUE("Рівень виплат"), KPISTATUS("Рівень виплат"), KPITREND("Рівень виплат"),
+        KPIVALUE("Частка надурочних"), KPISTATUS("Частка надурочних"),
+        KPIVALUE("Зростання фонду оплати"), KPISTATUS("Зростання фонду оплати")} ON COLUMNS,
+       NON EMPTY [Дата].[Календар].[Рік].MEMBERS ON ROWS
+FROM [Payroll_Cube];
+
+-- 6. Надурочні за типами підрозділів і днями тижня
+SELECT [Підрозділ].[Тип підрозділу].[Тип підрозділу].MEMBERS ON COLUMNS,
+       NON EMPTY [Дата].[День тижня].[День тижня].MEMBERS ON ROWS
+FROM [Payroll_Cube] WHERE ([Measures].[Частка надурочних, %]);
+
+-- 7. Борг на кінець місяців 2026 року
+SELECT {[Measures].[До виплати], [Measures].[Виплачено], [Measures].[Борг на кінець періоду]} ON COLUMNS,
+       DESCENDANTS([Дата].[Календар].[Рік].&[2026], [Дата].[Календар].[Місяць]) ON ROWS
+FROM [Payroll_Cube];
