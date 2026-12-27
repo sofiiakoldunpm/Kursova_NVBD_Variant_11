@@ -1,0 +1,30 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Payroll_Reports", "Payroll_Reports.rptproj", "{152137E5-28B2-7FD9-CC26-60015E68591D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		DebugLocal|Default = DebugLocal|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Debug|Default.ActiveCfg = Debug
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Debug|Default.Build.0 = Debug
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Debug|Default.Deploy.0 = Debug
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.DebugLocal|Default.Build.0 = DebugLocal
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Release|Default.ActiveCfg = Release
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Release|Default.Build.0 = Release
+		{152137E5-28B2-7FD9-CC26-60015E68591D}.Release|Default.Deploy.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CB64A430-C672-4775-853C-99B7A36ECA11}
+	EndGlobalSection
+EndGlobal
